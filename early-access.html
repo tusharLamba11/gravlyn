@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Request Early Access — Gravlyn</title>
+<meta name="description" content="Request early access to the Gravlyn decentralized AI compute network.">
+<meta name="robots" content="noindex">
+<style>
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --bg:#09090b;
+    --bg-elevated:#111114;
+    --bg-subtle:#16161a;
+    --border:#1e1e24;
+    --border-focus:#3b3b44;
+    --text-primary:#e4e4e7;
+    --text-secondary:#a1a1aa;
+    --text-tertiary:#71717a;
+    --accent:#6366f1;
+    --accent-dim:#4f46e5;
+    --font-sans:'Inter',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --font-mono:'JetBrains Mono','SF Mono','Fira Code',monospace;
+  }
+  html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+  body{background:var(--bg);color:var(--text-primary);font-family:var(--font-sans);line-height:1.7;font-size:16px;min-height:100vh;display:flex;flex-direction:column}
+
+  nav{padding:1.25rem 0;border-bottom:1px solid var(--border)}
+  .container{max-width:1120px;margin:0 auto;padding:0 2rem}
+  nav .container{display:flex;align-items:center;justify-content:space-between}
+  .logo{display:flex;align-items:center;text-decoration:none;height:32px}
+  .logo svg{height:32px;width:auto;display:block}
+  .nav-back{color:var(--text-tertiary);text-decoration:none;font-size:.875rem;font-weight:500;transition:color .2s}
+  .nav-back:hover{color:var(--text-primary)}
+
+  main{flex:1;display:flex;align-items:center;justify-content:center;padding:4rem 2rem}
+  .form-wrapper{width:100%;max-width:480px}
+  .form-wrapper h1{font-size:1.75rem;font-weight:600;color:#fff;letter-spacing:-0.02em;margin-bottom:.75rem}
+  .form-wrapper .subtitle{color:var(--text-secondary);font-size:1rem;margin-bottom:2.5rem;line-height:1.7}
+
+  .field{margin-bottom:1.5rem}
+  label{display:block;font-size:.8125rem;font-weight:500;color:var(--text-secondary);margin-bottom:.5rem}
+  input,select,textarea{width:100%;background:var(--bg-elevated);border:1px solid var(--border);border-radius:8px;padding:.6875rem .875rem;color:var(--text-primary);font-family:var(--font-sans);font-size:.9375rem;transition:border-color .2s;outline:none;-webkit-appearance:none}
+  input::placeholder,textarea::placeholder{color:var(--text-tertiary)}
+  input:focus,select:focus,textarea:focus{border-color:var(--border-focus)}
+  select{cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' viewBox='0 0 12 12'%3E%3Cpath stroke='%2371717a' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' d='M3 4.5 6 7.5 9 4.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .875rem center;padding-right:2.5rem}
+  select option{background:var(--bg-elevated);color:var(--text-primary)}
+  textarea{resize:vertical;min-height:80px;line-height:1.6}
+
+  .submit-btn{width:100%;background:#fff;color:#09090b;padding:.75rem;border-radius:8px;font-size:.9375rem;font-weight:600;border:none;cursor:pointer;font-family:var(--font-sans);transition:background .2s,box-shadow .2s;box-shadow:0 0 0 1px rgba(255,255,255,0.1),0 1px 3px rgba(0,0,0,0.3);margin-top:.5rem}
+  .submit-btn:hover{background:#e4e4e7}
+  .submit-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .submit-btn:disabled{opacity:.5;cursor:not-allowed}
+
+  .privacy-note{margin-top:1.5rem;font-size:.75rem;color:var(--text-tertiary);line-height:1.7}
+
+  .error-msg{color:#f87171;font-size:.75rem;margin-top:.375rem;display:none}
+  .field.error input,.field.error select{border-color:#f87171}
+  .field.error .error-msg{display:block}
+
+  .success-state{text-align:center;padding:2rem 0}
+  .success-state h2{font-size:1.5rem;font-weight:600;color:#fff;margin-bottom:.75rem;letter-spacing:-0.02em}
+  .success-state p{color:var(--text-secondary);font-size:1rem;line-height:1.7}
+  .success-state .check{width:48px;height:48px;border-radius:50%;border:2px solid var(--border);display:inline-flex;align-items:center;justify-content:center;margin-bottom:1.5rem}
+  .success-state .check svg{width:20px;height:20px;stroke:var(--text-secondary);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+  .hidden{display:none}
+
+  footer{padding:3rem 0;border-top:1px solid var(--border)}
+  .footer-inner{display:flex;justify-content:space-between;align-items:center}
+  .footer-left p{font-size:.8125rem;color:var(--text-tertiary)}
+  .footer-left p:first-child{color:var(--text-secondary);margin-bottom:.25rem}
+  .footer-links{display:flex;gap:2rem}
+  .footer-links a{color:var(--text-tertiary);text-decoration:none;font-size:.8125rem;transition:color .2s}
+  .footer-links a:hover{color:var(--text-secondary)}
+
+  @media(max-width:768px){
+    main{padding:3rem 2rem;align-items:flex-start}
+    .footer-inner{flex-direction:column;gap:1.5rem;text-align:center}
+  }
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<nav>
+  <div class="container">
+    <a href="index.html" class="logo"><svg viewBox="0 0 520 80" xmlns="http://www.w3.org/2000/svg" aria-label="Gravlyn"><defs><linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#00e5ff"/><stop offset="100%" stop-color="#8A2BE2"/></linearGradient></defs><g opacity="0.8"><circle cx="8" cy="38" r="3.5" fill="#00e5ff"/><line x1="8" y1="38" x2="32" y2="38" stroke="#00e5ff" stroke-width="1.5"/><line x1="32" y1="38" x2="44" y2="54" stroke="#00e5ff" stroke-width="1.5"/></g><text x="260" y="58" text-anchor="middle" font-family="monospace" font-weight="bold" font-size="64" letter-spacing="-1" fill="none" stroke="url(#logoGrad)" stroke-width="2">GRAVLYN</text><g opacity="0.8"><circle cx="510" cy="32" r="3.5" fill="#8A2BE2"/><line x1="510" y1="32" x2="488" y2="32" stroke="#8A2BE2" stroke-width="1.5"/><line x1="488" y1="32" x2="476" y2="16" stroke="#8A2BE2" stroke-width="1.5"/></g></svg></a>
+    <a href="index.html" class="nav-back">Back to home</a>
+  </div>
+</nav>
+
+<main>
+  <div class="form-wrapper">
+    <div id="form-view">
+      <h1>Request Early Access</h1>
+      <p class="subtitle">We're onboarding early users as we expand the Gravlyn compute network. Tell us a bit about yourself and we'll be in touch.</p>
+      <form id="access-form" novalidate>
+        <div class="field" id="field-email">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" placeholder="you@company.com" required autocomplete="email">
+          <p class="error-msg">Please enter a valid email address.</p>
+        </div>
+        <div class="field" id="field-role">
+          <label for="role">Role / Affiliation</label>
+          <select id="role" name="role" required>
+            <option value="" disabled selected>Select your role</option>
+            <option value="ai-researcher">AI Researcher</option>
+            <option value="startup-founder">Startup / Founder</option>
+            <option value="ml-engineer">ML Engineer</option>
+            <option value="student-academic">Student / Academic</option>
+            <option value="infra-operator">Infrastructure / Data Center Operator</option>
+            <option value="other">Other</option>
+          </select>
+          <p class="error-msg">Please select a role.</p>
+        </div>
+        <div class="field">
+          <label for="usecase">Primary Use Case <span style="color:var(--text-tertiary);font-weight:400">(optional)</span></label>
+          <textarea id="usecase" name="usecase" placeholder="Model training, batch inference, experimentation, etc." rows="3"></textarea>
+        </div>
+        <div class="field">
+          <label for="org">Organization <span style="color:var(--text-tertiary);font-weight:400">(optional)</span></label>
+          <input type="text" id="org" name="org" placeholder="Company or institution name" autocomplete="organization">
+        </div>
+        <button type="submit" class="submit-btn">Submit Request</button>
+      </form>
+      <p class="privacy-note">Your information will only be used to contact you about early access to Gravlyn. No marketing emails. No third-party sharing.</p>
+    </div>
+    <div id="success-view" class="success-state hidden">
+      <div class="check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+      <h2>Thanks — we'll be in touch.</h2>
+      <p>We've received your request and will reach out as we expand access to the network.</p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-left">
+        <p><strong>Gravlyn</strong> &copy; 2026</p>
+        <p>Built for decentralized AI infrastructure.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#">Documentation</a>
+        <a href="#">GitHub</a>
+        <a href="#">Contact</a>
+        <a href="#">Privacy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var form=document.getElementById('access-form');
+  var formView=document.getElementById('form-view');
+  var successView=document.getElementById('success-view');
+  var emailField=document.getElementById('field-email');
+  var roleField=document.getElementById('field-role');
+  var emailInput=document.getElementById('email');
+  var roleInput=document.getElementById('role');
+  var emailRe=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  function clearErrors(){emailField.classList.remove('error');roleField.classList.remove('error')}
+
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    clearErrors();
+    var valid=true;
+    if(!emailRe.test(emailInput.value.trim())){emailField.classList.add('error');valid=false}
+    if(!roleInput.value){roleField.classList.add('error');valid=false}
+    if(!valid)return;
+    formView.classList.add('hidden');
+    successView.classList.remove('hidden');
+  });
+
+  emailInput.addEventListener('input',function(){emailField.classList.remove('error')});
+  roleInput.addEventListener('change',function(){roleField.classList.remove('error')});
+})();
+</script>
+</body>
+</html>
